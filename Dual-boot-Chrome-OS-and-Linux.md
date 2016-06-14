@@ -17,11 +17,11 @@ Use the [Chrome OS partition resize script](https://github.com/ethanmad/chromeos
 [Arch Linux](#install-arch-linux)
 
 
-# Install Arch Linux
+## Install Arch Linux
 
 The majority of the following process is as described in the [Arch Linux Beginner's Guide](https://wiki.archlinux.org/index.php/Beginners%27_guide), but there are some additions and deviations we will make. Some are required to boot, while some are preferences made to better the user experience.
 
-## Prepare the storage devices
+### Prepare the storage devices
 Follow the Beginner's Guide until [**Prepare the storage devices**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Prepare_the_storage_devices).
 
 Check which drive the SSD is (it's usually `/dev/sda`, but it can differ). Replace the `/dev/sdx` with the correct drive where applicable below.
@@ -38,7 +38,7 @@ Then, mount them:
     # mount -o compress=lzo /dev/sdx7 /mnt
     # mount /dev/sdx6 /mnt/boot 
 
-## Installation and configuraton
+### Installation and configuraton
 
 Follow the guide from [**Installation**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Installation) to [**Install a boot loader**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Install_a_boot_loader).
 
