@@ -19,7 +19,7 @@ Use the [Chrome OS partition resize script](https://github.com/ethanmad/chromeos
 
 **Arch Linux**: Follow the [Beginner's Guide](https://wiki.archlinux.org/index.php/Beginners%27_guide) until [**Prepare the storage devices**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Prepare_the_storage_devices).
 
-**Gentoo**: Do .. until ...
+**Gentoo**: Follow [Gentoo Linux amd64 Handbook](https://wiki.gentoo.org/wiki/Handbook:AMD64/Full/Installation) until [Introduction to block devices](https://wiki.gentoo.org/wiki/Handbook:AMD64/Full/Installation#Introduction_to_block_devices)
 
 Check which drive the SSD is (it's usually `/dev/sda`, but it can differ). Replace the `/dev/sdx` with the correct drive where applicable below.
 
@@ -33,18 +33,21 @@ Format the disks.
 Then, mount them:
 
     # mount -o compress=lzo /dev/sdx7 /mnt
-    # mount /dev/sdx6 /mnt/boot 
+    # mount /dev/sdx6 /mnt/boot
+
+And remember to update your `/etc/fstab` with appropriate mount options.
 
 ### Installation and configuraton
 
 **Arch Linux**: Follow the guide from [**Installation**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Installation) to [**Install a boot loader**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Install_a_boot_loader).
 
-**Gentoo**:
+**Gentoo**: Install GRUB as normal, but use `grub2-install` instead.
 
-Install `grub`:
+Ensure to install `grub` using the following flags:
 
-    # pacman -S grub
-    # grub-install --target=i386-pc /dev/sdx
+    # grub-install --target=i386-pc --force /dev/sdx
+
+Note there is to be no partition number when specifying `/dev/sdx`.
 
 Edit `/etc/default/grub` to look like [so](https://ptpb.pw/SvBj):
 * Uncomment `GRUB_TERMINAL_OUTPUT=console`
