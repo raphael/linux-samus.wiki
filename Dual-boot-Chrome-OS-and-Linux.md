@@ -13,16 +13,13 @@ Follow the instructions listed at [How do I restore ChromeOS after it has been r
 
 Use the [Chrome OS partition resize script](https://github.com/ethanmad/chromeos-resize) to allocate more space to the partitions Arch Linux will be using (`KERN-C`, or `/dev/sda6`, which will mount to `/boot`, and `ROOT-C`, or `/dev/sda7`, which will mount to `/`).
 
-# Installing a specific distribution
-[Arch Linux](#install-arch-linux)
-
-
-## Install Arch Linux
-
-The majority of the following process is as described in the [Arch Linux Beginner's Guide](https://wiki.archlinux.org/index.php/Beginners%27_guide), but there are some additions and deviations we will make. Some are required to boot, while some are preferences made to better the user experience.
+# Install your Linux distribution
 
 ### Prepare the storage devices
-Follow the Beginner's Guide until [**Prepare the storage devices**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Prepare_the_storage_devices).
+
+**Arch Linux**: Follow the [Beginner's Guide](https://wiki.archlinux.org/index.php/Beginners%27_guide) until [**Prepare the storage devices**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Prepare_the_storage_devices).
+
+**Gentoo**: Do .. until ...
 
 Check which drive the SSD is (it's usually `/dev/sda`, but it can differ). Replace the `/dev/sdx` with the correct drive where applicable below.
 
@@ -40,7 +37,9 @@ Then, mount them:
 
 ### Installation and configuraton
 
-Follow the guide from [**Installation**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Installation) to [**Install a boot loader**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Install_a_boot_loader).
+**Arch Linux**: Follow the guide from [**Installation**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Installation) to [**Install a boot loader**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Install_a_boot_loader).
+
+**Gentoo**:
 
 Install `grub`:
 
@@ -51,4 +50,4 @@ Edit `/etc/default/grub` to look like [so](https://ptpb.pw/SvBj):
 * Uncomment `GRUB_TERMINAL_OUTPUT=console`
 * Turn off `GRUB_GFX_MODE` (comment out the line enabling it).
 
-Proceed with the Beginner's Guide, reboot, and then [install `linux-samus`](https://github.com/raphael/linux-samus/blob/master/README.md#installation) after setting up a user account.
+Proceed with your installation, reboot, and then [install `linux-samus`](https://github.com/raphael/linux-samus/blob/master/README.md#installation) after setting up a user account.
