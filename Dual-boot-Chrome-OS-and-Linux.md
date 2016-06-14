@@ -13,6 +13,10 @@ Follow the instructions listed at [How do I restore ChromeOS after it has been r
 
 Use the [Chrome OS partition resize script](https://github.com/ethanmad/chromeos-resize) to allocate more space to the partitions Arch Linux will be using (`KERN-C`, or `/dev/sda6`, which will mount to `/boot`, and `ROOT-C`, or `/dev/sda7`, which will mount to `/`).
 
+# Installing a specific distribution
+[Arch Linux](#install-arch-linux)
+
+
 # Install Arch Linux
 
 The majority of the following process is as described in the [Arch Linux Beginner's Guide](https://wiki.archlinux.org/index.php/Beginners%27_guide), but there are some additions and deviations we will make. Some are required to boot, while some are preferences made to better the user experience.
