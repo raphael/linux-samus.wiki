@@ -30,13 +30,10 @@ Format the disks.
 
 `btrfs` is suggested here for its transparent compression, which will allow us to make the most of our small disk space.
 
-Create `/mnt/boot`:
-
-    # mkdir -p /mnt/boot
-
 Then, mount them:
 
     # mount -o compress=lzo /dev/sdx7 /mnt
+    # mkdir -p /mnt/boot
     # mount /dev/sdx6 /mnt/boot
 
 And remember to update your `/etc/fstab` with appropriate mount options.
