@@ -6,7 +6,7 @@ You may read these articles and follow the instructions output by the script,
 but a detailed guide is provided below for further clarity.
 
 # Summary
-1. Click here to download the Recovery Tool:
+1. Download the Recovery Tool specified at this link:
    <https://dl.google.com/dl/edgedl/chromeos/recovery/linux_recovery.sh>
 2. Change the script permissions to allow execution with the following command:
    `$ sudo chmod 755 linux_recovery.sh`
