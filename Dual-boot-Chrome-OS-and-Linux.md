@@ -4,19 +4,18 @@ To avoid catastrophe, we will adhere to its enforced layout and simply resize th
 
 The following guide will produce a booting, up-to-date system that can be customized as desired.
 
-
 # Install Chrome OS
 
 Follow the instructions listed at [How do I restore ChromeOS after it has been removed?](https://github.com/raphael/linux-samus/wiki/How-do-I-restore-ChromeOS-after-it-has-been-removed%3F) to update firmware, install Chrome OS, and get the disk set up.
 
 # Resize partitions
 
-Use the [Chrome OS partition resize script](https://github.com/ethanmad/chromeos-resize) to allocate more space to the partitions Arch Linux will be using (`KERN-C`, or `/dev/sda6`, which will mount to `/boot`, and `ROOT-C`, or `/dev/sda7`, which will mount to `/`).
+Use the [Chrome OS partition resize script](https://github.com/ethanmad/chromeos-resize) to allocate more space to the partitions Linux will be using (`KERN-C`, or `/dev/sda6`, will mount to `/boot`. `ROOT-C`, or `/dev/sda7`, will mount to `/`).
 
-Open a shell in Chrome OS by pressing CTRL+ALT+T, then entering `shell` at the prompt.
+Open a shell in Chrome OS by pressing CTRL+ALT+T and executing `shell` when presented with a prompt.
 Execute the following commands to download and run the partitioning script.
 
-```bash
+```
 $ wget https://raw.githubusercontent.com/ethanmad/chromeos-resize/master/cros-resize.sh
 $ sudo bash ./cros-resize.sh
 ```
@@ -35,17 +34,19 @@ Check which drive the SSD is (it's usually `/dev/sda`, but it can differ). Repla
 
 Format the disks.
 
-    # mkfs.ext4 /dev/sdx6
-    # mkfs.btrfs /dev/sdx7
+```
+# mkfs.ext4 /dev/sdx6
+# mkfs.btrfs /dev/sdx7
+```
 
 *`btrfs` is suggested here for the root partition, as its transparent compression will allow us to make the most of our limited disk space.*
 
 Then, mount the volumes:
 
-```bash
-    # mount -t btrfs -o compress=lzo /dev/sdx7 /mnt/<chroot directory>
-    # mkdir -p /mnt/<chroot directory>/boot
-    # mount /dev/sdx6 /mnt/<chroot directory>/boot
+```
+# mount -t btrfs -o compress=lzo /dev/sdx7 /mnt/<chroot directory>
+# mkdir -p /mnt/<chroot directory>/boot
+# mount /dev/sdx6 /mnt/<chroot directory>/boot
 ```
 
 And remember to update your `/etc/fstab` with appropriate mount options to enable `btrfs` compression.
