@@ -43,7 +43,7 @@ And remember to update your `/etc/fstab` with appropriate mount options.
 
 ### Installation and configuration
 
-**Arch Linux**: Follow the guide from [**Installation**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Installation) to [**Install a boot loader**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Install_a_boot_loader).
+**Arch Linux**: Follow the guide from [**Installation**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Installation) to [**Install a boot loader**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Install_a_boot_loader). Install `grub` with `pacman -S grub`.
 
 **Gentoo**: Install GRUB as normal, but use `grub2-install` instead.
 
