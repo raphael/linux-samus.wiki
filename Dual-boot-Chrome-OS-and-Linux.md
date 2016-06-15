@@ -30,6 +30,10 @@ Format the disks.
 
 `btrfs` is suggested here for its transparent compression, which will allow us to make the most of our small disk space.
 
+Create `/mnt/boot`:
+
+    # mkdir -p /mnt/boot
+
 Then, mount them:
 
     # mount -o compress=lzo /dev/sdx7 /mnt
@@ -37,7 +41,7 @@ Then, mount them:
 
 And remember to update your `/etc/fstab` with appropriate mount options.
 
-### Installation and configuraton
+### Installation and configuration
 
 **Arch Linux**: Follow the guide from [**Installation**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Installation) to [**Install a boot loader**](https://wiki.archlinux.org/index.php/Beginners%27_guide#Install_a_boot_loader).
 
