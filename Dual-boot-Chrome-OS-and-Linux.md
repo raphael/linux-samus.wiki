@@ -32,7 +32,7 @@ Format the disks.
 
 Then, mount them:
 
-    # mount -o compress=lzo /dev/sdx7 /mnt
+    # mount /dev/sdx7 /mnt
     # mkdir -p /mnt/boot
     # mount /dev/sdx6 /mnt/boot
 
