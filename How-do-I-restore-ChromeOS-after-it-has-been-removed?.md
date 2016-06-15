@@ -9,9 +9,9 @@ but a detailed guide is provided below for further clarity.
 1. Download the Recovery Tool specified at this link:
    <https://dl.google.com/dl/edgedl/chromeos/recovery/linux_recovery.sh>
 2. Change the script permissions to allow execution with the following command:
-   `$ sudo chmod 755 linux_recovery.sh`
-3. Run the script with root privileges with the following command: `$ sudo bash
-   linux_recovery.sh`
+   ```$ sudo chmod 755 linux_recovery.sh```
+3. Run the script with root privileges with the following command:
+   ```$ sudo bash linux_recovery.sh```
 4. Follow the on-screen instructions.
 5. Reboot as detailed [here](#reboot-to-restore).
 
