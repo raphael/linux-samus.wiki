@@ -13,6 +13,16 @@ Follow the instructions listed at [How do I restore ChromeOS after it has been r
 
 Use the [Chrome OS partition resize script](https://github.com/ethanmad/chromeos-resize) to allocate more space to the partitions Arch Linux will be using (`KERN-C`, or `/dev/sda6`, which will mount to `/boot`, and `ROOT-C`, or `/dev/sda7`, which will mount to `/`).
 
+Open a shell in Chrome OS by pressing CTRL+ALT+T, then entering `shell` at the prompt.
+Execute the following commands to download and run the partitioning script.
+
+```bash
+$ wget https://raw.githubusercontent.com/ethanmad/chromeos-resize/master/cros-resize.sh
+$ sudo bash ./cros-resize.sh
+```
+
+When everything is to your liking (you may check the partition sizes with `cgpt show` or `lsblk`), install Linux as you normally would, taking care to deviate from standard installation as described in the next section.
+
 # Install your Linux distribution
 
 ### Prepare the storage devices
@@ -28,15 +38,17 @@ Format the disks.
     # mkfs.ext4 /dev/sdx6
     # mkfs.btrfs /dev/sdx7
 
-`btrfs` is suggested here for its transparent compression, which will allow us to make the most of our small disk space.
+*`btrfs` is suggested here for the root partition, as its transparent compression will allow us to make the most of our limited disk space.*
 
-Then, mount them:
+Then, mount the volumes:
 
-    # mount /dev/sdx7 /mnt
-    # mkdir -p /mnt/boot
-    # mount /dev/sdx6 /mnt/boot
+```bash
+    # mount -t btrfs -o compress=lzo /dev/sdx7 /mnt/<chroot directory>
+    # mkdir -p /mnt/<chroot directory>/boot
+    # mount /dev/sdx6 /mnt/<chroot directory>/boot
+```
 
-And remember to update your `/etc/fstab` with appropriate mount options.
+And remember to update your `/etc/fstab` with appropriate mount options to enable `btrfs` compression.
 
 ### Installation and configuration
 
