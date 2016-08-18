@@ -61,13 +61,13 @@ examples for `.xbindkeysrc`
 ```
 # F8 - F10 Audio Keys
 # could set alt F8 - F10 for mic
-"pactl set-sink-mute 1 toggle"
+"amixer -q -D pulse sset Master toggle"
     m:0x0 + c:74
     F8
-"pactl set-sink-volume 1 -2%"
+"amixer -q -D pulse sset Master 5%-"
     m:0x0 + c:75
     F9
-"pactl set-sink-volume 1 +2%"
+"amixer -q -D pulse sset Master 5%+"
     m:0x0 + c:76
     F10
 ```
