@@ -11,7 +11,7 @@
 | `CONFIG_X86_P6_NOP=y`                        | Use more efficient multi-byte NOP instructions for P6 family processors
 | `CONFIG_X86_USE_PPRO_CHECKSUM=y`             |
 | `CONFIG_NODES_SHIFT=2`                       | Use a maximum of 2 NUMA nodes (**deprecated** because our system has a single socket CPU and can not benefit from NUMA)
-| `CONFIG_SECURITY_APPARMOR=y`                 |
+| `CONFIG_SECURITY_APPARMOR=y`                 | Enable AppArmor by default for Ubuntu support. [https://wiki.ubuntu.com/AppArmor](https://wiki.ubuntu.com/AppArmor)
 | `CONFIG_DEFAULT_SECURITY="apparmor"`         |
 | `CONFIG_DEFAULT_SECURITY_APPARMOR=y`         |
 | `CONFIG_SECURITY_APPARMOR_BOOTPARAM_VALUE=1` |
