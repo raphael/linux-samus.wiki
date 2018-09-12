@@ -1,9 +1,9 @@
 | Configuration Flag                           | Description |
 | -------------------------------------------- | ----------- |
-| `CONFIG_AUDIT=y`                             |
-| `CONFIG_AUDITSYSCALL=y`                      |
-| `CONFIG_AUDIT_TREE=y`                        |
-| `CONFIG_AUDIT_WATCH=y`                       |
+| `CONFIG_AUDIT=y`                             | Prerequisite for AppArmor.
+| `CONFIG_AUDITSYSCALL=y`                      | ^
+| `CONFIG_AUDIT_TREE=y`                        | ^
+| `CONFIG_AUDIT_WATCH=y`                       | ^
 | `CONFIG_INTEL_PMC_CORE=m`                    | https://software.intel.com/en-us/articles/intel-performance-counter-monitor
 | `CONFIG_LOCALVERSION="-ph"`                  | Append `-ph` to our kernel version string for easier distinction
 | `CONFIG_MCORE2=y`                            | Enable optimizations for 6th generation Intel processor
